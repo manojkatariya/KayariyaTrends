@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A product available in the store",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the product"
+        },
+        "price": {
+          "type": "number",
+          "description": "The current price of the product"
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "The original price before discount (optional)"
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the product image"
+        },
+        "category": {
+          "type": "string",
+          "description": "The category this product belongs to"
+        },
+        "isNew": {
+          "type": "boolean",
+          "description": "Whether this is a new arrival"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Product rating out of 5"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the product was added"
+        }
+      },
+      "required": ["name", "price", "image", "category", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "A product category",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Category name"
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "description": "Category image URL"
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Number of items in this category"
+        }
+      },
+      "required": ["name", "image", "itemCount"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user profile",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "customer"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Hero banner settings",
+      "type": "object",
+      "properties": {
+        "tagline": { "type": "string" },
+        "title1": { "type": "string" },
+        "title2": { "type": "string" },
+        "discountText": { "type": "string" },
+        "description": { "type": "string" },
+        "button1Text": { "type": "string" },
+        "button1Link": { "type": "string" },
+        "button2Text": { "type": "string" },
+        "image": { "type": "string", "format": "uri" },
+        "backgroundColor": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["title1", "image"]
+    },
+    "AnnouncementSetting": {
+      "title": "AnnouncementSetting",
+      "description": "Settings for the scrolling announcement bar",
+      "type": "object",
+      "properties": {
+        "text1": { "type": "string" },
+        "text2": { "type": "string" },
+        "buttonText": { "type": "string" },
+        "buttonLink": { "type": "string" }
+      },
+      "required": ["text1", "text2", "buttonText", "buttonLink"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Collection of products"
+    },
+    "/categories/{categoryId}": {
+      "schema": {
+        "$ref": "#/entities/Category"
+      },
+      "description": "Collection of categories"
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "Collection of user profiles"
+    },
+    "/banners/{bannerId}": {
+      "schema": {
+        "$ref": "#/entities/Banner"
+      },
+      "description": "Collection of banners"
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/AnnouncementSetting"
+      },
+      "description": "Collection of site settings"
+    }
+  }
+}
